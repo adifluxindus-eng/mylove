@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffb3d9, #1b1b2f);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .card {
+      max-width: 420px;
+      width: 90%;
+      background: rgba(10, 10, 25, 0.85);
+      border-radius: 24px;
+      padding: 26px 24px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    h1 span {
+      color: #ff9ad1;
+    }
+
+    .message {
+      font-size: 14px;
+      margin: 15px 0;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .question {
+      margin-top: 15px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .buttons {
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4b9f, #ff9a9e);
+      color: white;
+      margin-right: 10px;
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .yes-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #ffb3d9, #1b1b2f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.4s ease;
+    }
+
+    .yes-screen.show {
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hi <span>Pranali Renwa</span> 💖</h1>
+
+    <p class="message">
+      I don’t know the perfect way to say this, so I made a small website just for you.
+      I really like talking to you, seeing you smile, and the way you make everything feel better.
+    </p>
+
+    <p class="message">
+      I’ve had these feelings in my heart for a while, and I just wanted to be honest…
+    </p>
+
+    <div class="question">
+      Will you go out with me? 🥹
+    </div>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💕</button>
+      <button id="noBtn">Maybe 🙈</button>
+    </div>
+
+    <!-- Change this to your name if you want -->
+    <div class="note">
+      From someone who really likes you 💌
+    </div>
+  </div>
+
+  <div class="yes-screen" id="yesScreen">
+    <h1>She said YES! 💖🥹</h1>
+    <p>This just made my whole world brighter ✨</p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const yesScreen = document.getElementById("yesScreen");
+
+    yesBtn.onclick = () => {
+      yesScreen.classList.add("show");
+    };
+
+    noBtn.onmouseover = () => {
+      const x = Math.random() * 150 - 75;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    };
+  </script>
+
+</body>
+</html>
